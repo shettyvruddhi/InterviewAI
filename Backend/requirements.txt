@@ -1,0 +1,24 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9      # required for FastAPI file uploads
+
+# ── Environment & config ──────────────────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── AI / Gemini ───────────────────────────────────────────────────────────────
+google-generativeai==0.7.2   # Gemini SDK (includes Gemini 2.5 Flash)
+
+# ── LangGraph (multi-agent) ───────────────────────────────────────────────────
+langgraph==0.1.19
+langchain-core==0.2.9
+
+# ── Vector DB ─────────────────────────────────────────────────────────────────
+chromadb==0.5.3
+
+# ── Resume parsing ────────────────────────────────────────────────────────────
+pypdf==4.2.0                 # PDF text extraction
+mammoth==1.7.1               # DOCX → clean text
+
+# ── Data validation ───────────────────────────────────────────────────────────
+pydantic==2.7.1

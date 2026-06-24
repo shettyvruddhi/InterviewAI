@@ -1,0 +1,27 @@
+# Environment files
+.env
+Backend/.env
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# ChromaDB
+Backend/chroma_data/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
