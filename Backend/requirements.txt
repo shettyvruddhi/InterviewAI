@@ -1,24 +1,22 @@
+# Versions match a working Python 3.12–3.14 environment.
+
 # ── Web framework ─────────────────────────────────────────────────────────────
-fastapi==0.111.0
-uvicorn[standard]==0.29.0
-python-multipart==0.0.9      # required for FastAPI file uploads
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9      # required for FastAPI file uploads
 
 # ── Environment & config ──────────────────────────────────────────────────────
-python-dotenv==1.0.1
+python-dotenv>=1.0.1
 
 # ── AI / Gemini ───────────────────────────────────────────────────────────────
-google-generativeai==0.7.2   # Gemini SDK (includes Gemini 2.5 Flash)
-
-# ── LangGraph (multi-agent) ───────────────────────────────────────────────────
-langgraph==0.1.19
-langchain-core==0.2.9
+google-generativeai>=0.8.3   # JSON mode (response_mime_type) + async calls
 
 # ── Vector DB ─────────────────────────────────────────────────────────────────
-chromadb==0.5.3
+chromadb>=0.5.3
 
 # ── Resume parsing ────────────────────────────────────────────────────────────
-pypdf==4.2.0                 # PDF text extraction
-mammoth==1.7.1               # DOCX → clean text
+pypdf>=4.2.0                 # PDF text extraction
+mammoth>=1.7.1               # DOCX → clean text
 
 # ── Data validation ───────────────────────────────────────────────────────────
-pydantic==2.7.1
+pydantic>=2.7

@@ -1,0 +1,25 @@
+# Render Blueprint for the InterviewIQ backend (FastAPI + embedded ChromaDB).
+# Secrets (GEMINI_API_KEY) and the frontend URL (ALLOWED_ORIGINS) are entered in
+# the Render dashboard when the Blueprint is created — they are never stored here.
+services:
+  - type: web
+    name: interviewiq-backend
+    runtime: python
+    plan: free
+    rootDir: Backend
+    buildCommand: pip install -r requirements.txt
+    # Single worker: ChromaDB runs embedded on a local SQLite file.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      # Free plan has no persistent disk: history resets on restart/redeploy.
+      - key: CHROMA_PERSIST_DIR
+        value: ./chroma_data
