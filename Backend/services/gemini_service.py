@@ -15,6 +15,7 @@ This module:
   so unchanged resume/JD inputs don't spend quota twice
 """
 
+import asyncio
 import copy
 import hashlib
 import json
@@ -37,7 +38,9 @@ _api_key = os.getenv("GEMINI_API_KEY")
 _model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 if _api_key:
-    genai.configure(api_key=_api_key)
+    # REST (plain HTTPS) instead of the default gRPC transport: the SDK's async
+    # gRPC calls hung indefinitely on Render (Linux), ignoring the timeout.
+    genai.configure(api_key=_api_key, transport="rest")
 else:
     logger.warning("GEMINI_API_KEY is not set — AI endpoints will return 503.")
 
@@ -203,7 +206,10 @@ _RETRYABLE = {"ai_bad_json", "ai_bad_format", "ai_incomplete", "ai_truncated", "
 
 async def _generate_once(prompt: str, temperature: float, max_output_tokens: int) -> dict | list:
     try:
-        response = await _model.generate_content_async(
+        # The REST transport is synchronous, so run it in a worker thread to keep
+        # the event loop free for other requests.
+        response = await asyncio.to_thread(
+            _model.generate_content,
             prompt,
             generation_config={
                 "temperature": temperature,

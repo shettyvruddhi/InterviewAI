@@ -38,7 +38,7 @@ class FakeModel:
     def queue(self, *replies):
         self.replies.extend(replies)
 
-    async def generate_content_async(self, prompt, generation_config=None, request_options=None):
+    def generate_content(self, prompt, generation_config=None, request_options=None):
         self.prompts.append(prompt)
         if not self.replies:
             raise AssertionError("FakeModel: no reply queued for prompt:\n" + prompt[:300])
