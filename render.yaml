@@ -9,7 +9,8 @@ services:
     rootDir: Backend
     buildCommand: pip install -r requirements.txt
     # Single worker: ChromaDB runs embedded on a local SQLite file.
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    # --loop asyncio: the Gemini SDK's async gRPC calls hang under uvloop on Linux.
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1 --loop asyncio
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
