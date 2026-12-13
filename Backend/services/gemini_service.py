@@ -34,7 +34,9 @@ load_dotenv()
 
 logger = logging.getLogger("interviewiq.gemini")
 
-_api_key = os.getenv("GEMINI_API_KEY")
+# Strip whitespace: a key pasted into a hosting dashboard often carries a trailing
+# newline, which makes every request fail with an "InvalidHeader" error.
+_api_key = (os.getenv("GEMINI_API_KEY") or "").strip() or None
 _model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 if _api_key:
@@ -130,6 +132,11 @@ def expect_object(value: dict | list, *required_keys: str) -> dict:
 
 # ── Error translation ─────────────────────────────────────────────────────────
 
+def _redact(text: str) -> str:
+    """Never let the API key reach the logs (some SDK errors echo header values)."""
+    return text.replace(_api_key, "[REDACTED]") if _api_key else text
+
+
 def _translate_sdk_error(exc: Exception) -> AppError:
     name = type(exc).__name__
     text = str(exc).lower()
@@ -222,7 +229,7 @@ async def _generate_once(prompt: str, temperature: float, max_output_tokens: int
             request_options={"timeout": _REQUEST_TIMEOUT_S},
         )
     except Exception as exc:  # SDK raises google.api_core exceptions
-        logger.error("Gemini call failed: %s: %s", type(exc).__name__, str(exc)[:300])
+        logger.error("Gemini call failed: %s: %s", type(exc).__name__, _redact(str(exc))[:300])
         raise _translate_sdk_error(exc) from None
 
     raw_text = _response_text(response)
